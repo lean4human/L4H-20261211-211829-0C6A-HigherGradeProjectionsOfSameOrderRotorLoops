@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $V$ be a finite-dimensional real vector space with a nondegenerate quadratic form $q$ of arbitrary signature, and write $\\mathcal C=\\operatorname{Cl}(V,q)$. Let $k\\ge 1$ and let $B_1,\\ldots,B_k\\in\\mathcal C$ be homogeneous bivectors satisfying\n$$\nB_i^2=-1 \\quad (1\\le i\\le k),\\qquad\nB_iB_j=-B_jB_i \\quad (i\\ne j).\n$$\nTake arbitrary real angles $\\theta_1,\\ldots,\\theta_k$.",
+      "id": "ambient-and-family",
+      "lean_fragment": "  ∀ (V : Type) [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]\n      (q : QuadraticForm ℝ V), q.Nondegenerate →\n    ∀ (k : ℕ), 1 ≤ k →\n    ∀ (B : Fin k → CliffordAlgebra q),\n      (∀ i, CliffordAlgebra.equivExterior q (B i) ∈ ExteriorAlgebra.exteriorPower ℝ 2 V) →\n      (∀ i, B i ^ 2 = -1) →\n      (∀ i j, i ≠ j → B i * B j = -(B j * B i)) →\n      ∀ (θ : Fin k → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put\n$$\nc_i=\\cos(\\theta_i/2),\\qquad s_i=\\sin(\\theta_i/2),\\qquad U_i=c_i+s_i B_i .\n$$",
+      "id": "rotors",
+      "lean_fragment": "        let c : Fin k → ℝ := fun i => Real.cos (θ i / 2)\n        let s : Fin k → ℝ := fun i => Real.sin (θ i / 2)\n        let rotor : Fin k → CliffordAlgebra q :=\n          fun i => algebraMap ℝ (CliffordAlgebra q) (c i) + s i • B i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\widetilde U_i$ for Clifford reversion. Both products in the same-order loop use increasing indices.\n$$\n\\Theta_k=(U_1\\cdots U_k)(\\widetilde U_1\\cdots\\widetilde U_k).\n$$",
+      "id": "same-order-loop",
+      "lean_fragment": "        let indices := List.finRange k\n        let c : Fin k → ℝ := fun i => Real.cos (θ i / 2)\n        let s : Fin k → ℝ := fun i => Real.sin (θ i / 2)\n        let rotor : Fin k → CliffordAlgebra q :=\n          fun i => algebraMap ℝ (CliffordAlgebra q) (c i) + s i • B i\n        let loop := (indices.map rotor).prod *\n          (indices.map (fun i => CliffordAlgebra.reverse (rotor i))).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the bivector component of $\\Theta_k$ for arbitrary $k$, and give a closed formula for its higher even-grade components. Write $\\langle x\\rangle_r$ for the homogeneous grade-$r$ component in the Clifford algebra. The following finite formula is the target to be verified. For $D=\\{i_1<\\cdots<i_m\\}\\subseteq\\{1,\\ldots,k\\}$, put $B_D=B_{i_1}\\cdots B_{i_m}$, with $B_\\varnothing=1$. Define",
+      "id": "grade-and-subsets",
+      "lean_fragment": "        let subsetProduct : Finset (Fin k) → CliffordAlgebra q :=\n          fun S => ((S.sort (· ≤ ·)).map B).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM_i(D)=\n\\begin{cases}\nc_i s_i\\begin{pmatrix}1&-1\\\\-1&-1\\end{pmatrix}, & i\\in D,\\\\[4pt]\n\\begin{pmatrix}c_i^2&s_i^2\\\\-s_i^2&c_i^2\\end{pmatrix}, & i\\notin D,\n\\end{cases}\n\\qquad\na(D)=\n\\begin{pmatrix}1&0\\end{pmatrix}\nM_1(D)\\cdots M_k(D)\n\\begin{pmatrix}1\\\\1\\end{pmatrix}.\n$$",
+      "id": "matrix-coefficients",
+      "lean_fragment": "        let step : Finset (Fin k) → Fin k → Matrix (Fin 2) (Fin 2) ℝ :=\n          fun S i row col =>\n            if i ∈ S then\n              if row = 0 ∧ col = 0 then c i * s i else -(c i * s i)\n            else if row = col then c i ^ 2\n            else if row = 0 then s i ^ 2 else -(s i ^ 2)\n        let coefficient : Finset (Fin k) → ℝ := fun S =>\n          let product := (indices.map (step S)).prod\n          product 0 0 + product 0 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every even integer $r\\ge 2$, the grade-$r$ component is given by\n$$\n\\langle\\Theta_k\\rangle_r =\n\\sum_{\\substack{D\\subseteq\\{1,\\ldots,k\\}\\\\ |D|\\in\\{r-1,r\\}}} a(D)B_D .\n$$\n\nThe case $r=2$ gives the requested bivector component.",
+      "id": "projection-identity",
+      "lean_fragment": "        ∀ (grade : ℕ), 2 ≤ grade → Even grade →\n          let component : CliffordAlgebra q :=\n            Finset.sum\n              ((Finset.univ : Finset (Fin k)).powerset.filter\n                (fun S => S.card = grade ∨ S.card + 1 = grade))\n              (fun S => coefficient S • subsetProduct S)\n          ∀ (basis : Module.Basis (Fin (Module.finrank ℝ V)) ℝ V)\n            (A : Finset (Fin (Module.finrank ℝ V))),\n            basis.ExteriorAlgebra.repr (CliffordAlgebra.equivExterior q component) A =\n              if A.card = grade then\n                basis.ExteriorAlgebra.repr (CliffordAlgebra.equivExterior q loop) A\n              else 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ff64ac07edda3e11601f7076273d75af2c42d569",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies every positive even-grade projection as a sum of ordered bivector products, with real matrix products giving the angle-dependent coefficients. The bivector component is the degree-two case.",
+      "credit": "Nik Jenzer posed the general bivector projection problem, identified higher even grades as an open direction and worked out the full two-factor decomposition. The frozen manuscript supplies the explicit matrix formula as the proposed evaluation.",
+      "motivation": "The scalar part measures the order defect of the rotor loop. The bivector part carries information about the rotation plane, and higher even grades describe additional homogeneous components.",
+      "statement": "Put\n$$\nc_i=\\cos(\\theta_i/2),\\qquad s_i=\\sin(\\theta_i/2),\\qquad U_i=c_i+s_i B_i .\n$$\n\nWrite $\\widetilde U_i$ for Clifford reversion. Both products in the same-order loop use increasing indices.\n$$\n\\Theta_k=(U_1\\cdots U_k)(\\widetilde U_1\\cdots\\widetilde U_k).\n$$\n\nDetermine the bivector component of $\\Theta_k$ for arbitrary $k$, and give a closed formula for its higher even-grade components. Write $\\langle x\\rangle_r$ for the homogeneous grade-$r$ component in the Clifford algebra. The following finite formula is the target to be verified. For $D=\\{i_1<\\cdots<i_m\\}\\subseteq\\{1,\\ldots,k\\}$, put $B_D=B_{i_1}\\cdots B_{i_m}$, with $B_\\varnothing=1$. Define\n$$\nM_i(D)=\n\\begin{cases}\nc_i s_i\\begin{pmatrix}1&-1\\\\-1&-1\\end{pmatrix}, & i\\in D,\\\\[4pt]\n\\begin{pmatrix}c_i^2&s_i^2\\\\-s_i^2&c_i^2\\end{pmatrix}, & i\\notin D,\n\\end{cases}\n\\qquad\na(D)=\n\\begin{pmatrix}1&0\\end{pmatrix}\nM_1(D)\\cdots M_k(D)\n\\begin{pmatrix}1\\\\1\\end{pmatrix}.\n$$\n\nShow that for every even integer $r\\ge 2$, the grade-$r$ component is given by\n$$\n\\langle\\Theta_k\\rangle_r =\n\\sum_{\\substack{D\\subseteq\\{1,\\ldots,k\\}\\\\ |D|\\in\\{r-1,r\\}}} a(D)B_D .\n$$\n\nThe case $r=2$ gives the requested bivector component.",
+      "title": "Higher grade projections of same-order rotor loops"
+    },
+    "zh": {
+      "contribution": "目标把每个正偶数阶投影写为有序双向量乘积的加权和，并用实矩阵乘积给出随角度变化的系数。二阶情形给出双向量分量。",
+      "credit": "Nik Jenzer 提出一般因子数的双向量投影问题，将更高偶数阶闭式列为开放方向，并给出两因子的完整分解。冻结原稿用显式矩阵公式表述待验证的求值结论。",
+      "motivation": "同序转子环的标量部分衡量次序偏差，双向量分量提供与旋转平面有关的信息，更高偶数阶投影给出其余齐次分量。",
+      "statement": "令\n$$\nc_i=\\cos(\\theta_i/2),\\qquad s_i=\\sin(\\theta_i/2),\\qquad U_i=c_i+s_i B_i .\n$$\n\n记 $\\widetilde U_i$ 为 Clifford 反序。同序转子环的两个乘积均按指标递增的顺序相乘。\n$$\n\\Theta_k=(U_1\\cdots U_k)(\\widetilde U_1\\cdots\\widetilde U_k).\n$$\n\n求任意 $k$ 时 $\\Theta_k$ 的二阶分量，并给出其更高偶数阶分量的闭式。记 $\\langle x\\rangle_r$ 为 Clifford 代数中 $x$ 的齐次 $r$ 阶分量。待验证的有限公式如下。对 $D=\\{i_1<\\cdots<i_m\\}\\subseteq\\{1,\\ldots,k\\}$，令 $B_D=B_{i_1}\\cdots B_{i_m}$，并令 $B_\\varnothing=1$。定义\n$$\nM_i(D)=\n\\begin{cases}\nc_i s_i\\begin{pmatrix}1&-1\\\\-1&-1\\end{pmatrix}, & i\\in D,\\\\[4pt]\n\\begin{pmatrix}c_i^2&s_i^2\\\\-s_i^2&c_i^2\\end{pmatrix}, & i\\notin D,\n\\end{cases}\n\\qquad\na(D)=\n\\begin{pmatrix}1&0\\end{pmatrix}\nM_1(D)\\cdots M_k(D)\n\\begin{pmatrix}1\\\\1\\end{pmatrix}.\n$$\n\n证明对每个偶整数 $r\\ge 2$，其 $r$ 阶分量为\n$$\n\\langle\\Theta_k\\rangle_r =\n\\sum_{\\substack{D\\subseteq\\{1,\\ldots,k\\}\\\\ |D|\\in\\{r-1,r\\}}} a(D)B_D .\n$$\n\n取 $r=2$ 即得所求的双向量分量。",
+      "title": "同序转子环的高阶投影"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-211829-0C6A-HigherGradeProjectionsOfSameOrderRotorLoops",
+  "review_scope": {
+    "boundary_cases": "A one-factor loop is the identity. Angles with zero sine or cosine are permitted. The subset product sends the empty subset to the unit, and grades above the dimension are encoded as zero projections.",
+    "correspondence": {
+      "conclusion": "The finite sum agrees with the homogeneous projection in each positive even grade. It gives the general bivector component at grade two.",
+      "correspondence": "Ascending lists encode both rotor products and the subset products. The finite sum uses the two prescribed support sizes, and exterior basis coordinates encode the projection in the indicated grade and zero elsewhere.",
+      "definitions": "The source defines reversion and the ascending return word on pages five and eight, and ordered subset products on page nine. The frozen manuscript defines the two real step matrices and their ordered coefficient product.",
+      "hypotheses": "The formulation quantifies positive family length, a finite-dimensional real quadratic space with nondegenerate form of arbitrary signature, homogeneous anticommuting unit bivectors of type minus one, and arbitrary angles.",
+      "reviewer": "site-review-QC3aHI9aErjd11LOjXwYv0jOeyItj-8g2upzrxQMUtM",
+      "scope": "The target covers Jenzer’s positive even-grade direction for a single same-order loop. The two-factor computation is a source example. The nearby numerical observations and longer-word questions have their own scope.",
+      "source_statement": "Open Front Two in the fourth section of chapter eight of Jenzer’s first arXiv version asks for the bivector part for arbitrary family length and points to closed forms for higher even grades."
+    },
+    "dependencies": "The mathematical reading uses the fixed first version of Jenzer’s paper and the frozen manuscript. Target definitions use Mathlib’s Clifford algebra, exterior equivalence, real matrices and ordered finite products.",
+    "domains": "The scalar field and all angles are real. The family and basis are finite. The quadratic form can have any nondegenerate signature and input bivectors lie in homogeneous degree two.",
+    "nonvacuity": "Jenzer’s explicit star families exist for every positive length. The source also supplies a three-factor triangle family, and finite-dimensional real spaces admit the displayed finite basis indexing.",
+    "preparer": "site-publication-ff64ac07edda3e11601f7076273d75af2c42d569",
+    "reviewer": "site-review-QC3aHI9aErjd11LOjXwYv0jOeyItj-8g2upzrxQMUtM",
+    "source_sha256": "96d69d6a102a10a249357359a6513c5ddfae092b0fe31979bd817413ea4f50dd",
+    "target_digest": "a8bd3037322d44e8c391e323de5583c60358b0a46873a4e5a33595c76863566b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nik Jenzer"
+    ],
+    "locator": "Section Eight, subsection Four, Open Front Two, pages thirty-one and thirty-two.",
+    "path": "README.md",
+    "prior_credit": "Nik Jenzer posed the general bivector-projection question and identified higher even grades as an open direction. The paper gives the full two-factor calculation. The matrix coefficient formula is the present formulation of the target.",
+    "revision": "ff64ac07edda3e11601f7076273d75af2c42d569",
+    "sha256": "96d69d6a102a10a249357359a6513c5ddfae092b0fe31979bd817413ea4f50dd"
+  },
+  "source_digest": "96d69d6a102a10a249357359a6513c5ddfae092b0fe31979bd817413ea4f50dd",
+  "sources": {
+    "README.md": {
+      "sha256": "96d69d6a102a10a249357359a6513c5ddfae092b0fe31979bd817413ea4f50dd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]\n      (q : QuadraticForm ℝ V), q.Nondegenerate →\n    ∀ (k : ℕ), 1 ≤ k →\n    ∀ (B : Fin k → CliffordAlgebra q),\n      (∀ i, CliffordAlgebra.equivExterior q (B i) ∈ ExteriorAlgebra.exteriorPower ℝ 2 V) →\n      (∀ i, B i ^ 2 = -1) →\n      (∀ i j, i ≠ j → B i * B j = -(B j * B i)) →\n      ∀ (θ : Fin k → ℝ),\n        let indices := List.finRange k\n        let c : Fin k → ℝ := fun i => Real.cos (θ i / 2)\n        let s : Fin k → ℝ := fun i => Real.sin (θ i / 2)\n        let rotor : Fin k → CliffordAlgebra q :=\n          fun i => algebraMap ℝ (CliffordAlgebra q) (c i) + s i • B i\n        let loop := (indices.map rotor).prod *\n          (indices.map (fun i => CliffordAlgebra.reverse (rotor i))).prod\n        let subsetProduct : Finset (Fin k) → CliffordAlgebra q :=\n          fun S => ((S.sort (· ≤ ·)).map B).prod\n        let step : Finset (Fin k) → Fin k → Matrix (Fin 2) (Fin 2) ℝ :=\n          fun S i row col =>\n            if i ∈ S then\n              if row = 0 ∧ col = 0 then c i * s i else -(c i * s i)\n            else if row = col then c i ^ 2\n            else if row = 0 then s i ^ 2 else -(s i ^ 2)\n        let coefficient : Finset (Fin k) → ℝ := fun S =>\n          let product := (indices.map (step S)).prod\n          product 0 0 + product 0 1\n        ∀ (grade : ℕ), 2 ≤ grade → Even grade →\n          let component : CliffordAlgebra q :=\n            Finset.sum\n              ((Finset.univ : Finset (Fin k)).powerset.filter\n                (fun S => S.card = grade ∨ S.card + 1 = grade))\n              (fun S => coefficient S • subsetProduct S)\n          ∀ (basis : Module.Basis (Fin (Module.finrank ℝ V)) ℝ V)\n            (A : Finset (Fin (Module.finrank ℝ V))),\n            basis.ExteriorAlgebra.repr (CliffordAlgebra.equivExterior q component) A =\n              if A.card = grade then\n                basis.ExteriorAlgebra.repr (CliffordAlgebra.equivExterior q loop) A\n              else 0\n",
+    "state": "preparing",
+    "target_digest": "a8bd3037322d44e8c391e323de5583c60358b0a46873a4e5a33595c76863566b"
+  },
+  "target_id": "proposition"
+}

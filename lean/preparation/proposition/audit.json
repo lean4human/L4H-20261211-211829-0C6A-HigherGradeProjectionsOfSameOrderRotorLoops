@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index restriction starts at one and allows a single rotor. The angle vector includes angles with zero sine or zero cosine.",
+      "clause": "ambient-and-family",
+      "conclusion": "The resulting hypotheses apply to the positive even-grade projection identity for all permitted data.",
+      "definitions": "Exterior equivalence expresses membership in homogeneous degree two, and the finite index type enumerates exactly the input family.",
+      "dependencies": "The clause uses the real Clifford algebra and its exterior grading from Mathlib, together with finite-dimensional real linear algebra.",
+      "hypotheses": "The quadratic form is nondegenerate and has arbitrary signature. Each bivector squares to negative one and different entries anticommute.",
+      "nonvacuity": "Jenzer constructs anticommuting unit families of every positive size in a negative-definite space on page ten.",
+      "quantifiers": "Quantifies every finite-dimensional real space and every nondegenerate form on it, every positive family size and every real angle vector.",
+      "scope_and_credit": "The ambient space is from Jenzer’s second chapter. His first and third chapters specify the type minus one anticommuting family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The definition works at angles with a zero cosine or sine because it uses sums and scalar multiplication.",
+      "clause": "rotors",
+      "conclusion": "The Lean rotor is precisely the sum of the scalar cosine term and bivector sine term.",
+      "definitions": "Cosine and sine are evaluated at half the selected angle. The real scalar is embedded into the Clifford algebra and the bivector is scaled.",
+      "dependencies": "The definitions use Mathlib’s real trigonometric functions and the real algebra structure on the Clifford algebra.",
+      "hypotheses": "The unit-square bivector hypothesis supplies the trigonometric rotor convention in the source.",
+      "nonvacuity": "Every valid family admits the all-zero angle vector, for which every rotor is the Clifford identity.",
+      "quantifiers": "Each index of the given finite family has an independently chosen real angle.",
+      "scope_and_credit": "The half-angle convention is Jenzer’s convention on pages five and nine and is carried into the frozen statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a single factor, the rotor and its reversion multiply to the identity, so every positive-grade projection vanishes.",
+      "clause": "same-order-loop",
+      "conclusion": "The forward product is multiplied on the left of the increasing, individually reversed rotor product.",
+      "definitions": "The ascending finite index list is used twice. The return list maps Clifford reversion to each rotor before multiplying.",
+      "dependencies": "The loop uses the Clifford anti-involution and the ordered list product in the original Clifford algebra.",
+      "hypotheses": "Reversion fixes real scalars and changes the sign of homogeneous bivectors under the specified grade-two hypothesis.",
+      "nonvacuity": "Two anticommuting unit bivectors with nonzero sines give a same-order word with an order-dependent contribution.",
+      "quantifiers": "Both lists include exactly one factor for each index from the same given input family.",
+      "scope_and_credit": "The order and reversion convention come directly from Jenzer’s object definition in the first chapter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty subset sorts to the empty list, whose product is the Clifford unit.",
+      "clause": "grade-and-subsets",
+      "conclusion": "Lean’s subset product gives the ordered Clifford element indexed by the subset, which is used on the right side of the projection formula.",
+      "definitions": "The indices are sorted in increasing order and mapped to their bivectors to form a Clifford product. The grade projection refers to the homogeneous decomposition.",
+      "dependencies": "Finite sets, ascending sorting and list multiplication provide the product. The coordinate projection is anchored in the projection clause.",
+      "hypotheses": "The ordered product is defined under the same anticommuting bivector hypotheses as the loop.",
+      "nonvacuity": "Singleton and two-element subsets occur for valid families and supply the bivector terms in the two-factor formula.",
+      "quantifiers": "The subset product is defined for every subset of the finite input index type.",
+      "scope_and_credit": "Jenzer defines the ordered subset product on page nine and asks for homogeneous projections on pages thirty-one and thirty-two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every entry expression is defined when a sine or cosine vanishes, and the rule also defines the coefficient of the empty subset.",
+      "clause": "matrix-coefficients",
+      "conclusion": "The matrices multiply in increasing order. The coefficient is the sum of the two entries in row zero of that product.",
+      "definitions": "For membership the upper left entry is the cosine-sine product and the other entries are its negatives. Outside the subset the diagonal is cosine squared, with positive sine squared above and negative sine squared below the diagonal.",
+      "dependencies": "The coefficient uses ordinary real matrix multiplication, ordered list multiplication and addition of two real entries.",
+      "hypotheses": "The matrices use the half-angle definitions and the membership of the current index in the subset.",
+      "nonvacuity": "The row and column factors yield the two-factor bivector coefficients of the paper after substitution of the half-angle identities.",
+      "quantifiers": "A real two by two step matrix is determined for every input index and every subset.",
+      "scope_and_credit": "The frozen manuscript introduces these matrices as its explicit formula for the projection question posed by Jenzer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Grade two gives the original bivector question. For grades exceeding the dimension every coordinate on the projected side is zero.",
+      "clause": "projection-identity",
+      "conclusion": "The weighted sum lies in the requested grade and has the same coordinates there as the Clifford loop. All other coordinates of the sum vanish.",
+      "definitions": "The exterior equivalence gives homogeneous coordinates. A coordinate survives exactly when the cardinality of its basis index equals the chosen grade.",
+      "dependencies": "The assertion uses Mathlib’s exterior equivalence and exterior basis representation to read grades, with multiplication in the Clifford algebra.",
+      "hypotheses": "Every coefficient and ordered subset product uses the same positive-length family and real angle vector from the assumptions.",
+      "nonvacuity": "Finite-dimensional real vector spaces have bases of the displayed size. The two-factor example in the paper exhibits a nonzero bivector component.",
+      "quantifiers": "For every natural even grade at least two, and every finite basis and exterior basis index, the target asserts the corresponding equality of coefficients.",
+      "scope_and_credit": "Jenzer explicitly asks for the general bivector component and identifies higher even-grade closed forms as Open Front Two. The frozen formula specifies the proposed evaluation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "feb0893dbff25284a1617318c9329914a17672881cc97793d1c39346798acc67",
+  "repository": "lean4human/L4H-20261211-211829-0C6A-HigherGradeProjectionsOfSameOrderRotorLoops",
+  "reviewer_operation": "site-review-QC3aHI9aErjd11LOjXwYv0jOeyItj-8g2upzrxQMUtM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original open direction is anchored to the first version of Jenzer’s paper, chapter eight, fourth section, pages thirty-one and thirty-two. The first three chapters supply the ambient quadratic space, the family, the reversion product and ordered subsets. The frozen manuscript adds the candidate matrix coefficients and states the projection identity for every positive even grade. The Lean target imposes precisely those hypotheses and gives the full homogeneous projection by specifying both the surviving coordinates and the coordinates that vanish. The paper’s two-factor result, numerical structural observations, scalar projection and longer-word questions retain their separate scope.",
+  "source_digest": "96d69d6a102a10a249357359a6513c5ddfae092b0fe31979bd817413ea4f50dd",
+  "target_id": "proposition"
+}
