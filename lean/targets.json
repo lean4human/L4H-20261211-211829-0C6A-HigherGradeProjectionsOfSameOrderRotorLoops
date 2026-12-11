@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-211829-0C6A-HigherGradeProjectionsOfSameOrderRotorLoops",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Put\n$$\nc_i=\\cos(\\theta_i/2),\\qquad s_i=\\sin(\\theta_i/2),\\qquad U_i=c_i+s_i B_i .\n$$\n\nWrite $\\widetilde U_i$ for Clifford reversion. Both products in the same-order loop use increasing indices.\n$$\n\\Theta_k=(U_1\\cdots U_k)(\\widetilde U_1\\cdots\\widetilde U_k).\n$$\n\nDetermine the bivector component of $\\Theta_k$ for arbitrary $k$, and give a closed formula for its higher even-grade components. Write $\\langle x\\rangle_r$ for the homogeneous grade-$r$ component in the Clifford algebra. The following finite formula is the target to be verified. For $D=\\{i_1<\\cdots<i_m\\}\\subseteq\\{1,\\ldots,k\\}$, put $B_D=B_{i_1}\\cdots B_{i_m}$, with $B_\\varnothing=1$. Define\n$$\nM_i(D)=\n\\begin{cases}\nc_i s_i\\begin{pmatrix}1&-1\\\\-1&-1\\end{pmatrix}, & i\\in D,\\\\[4pt]\n\\begin{pmatrix}c_i^2&s_i^2\\\\-s_i^2&c_i^2\\end{pmatrix}, & i\\notin D,\n\\end{cases}\n\\qquad\na(D)=\n\\begin{pmatrix}1&0\\end{pmatrix}\nM_1(D)\\cdots M_k(D)\n\\begin{pmatrix}1\\\\1\\end{pmatrix}.\n$$\n\nShow that for every even integer $r\\ge 2$, the grade-$r$ component is given by\n$$\n\\langle\\Theta_k\\rangle_r =\n\\sum_{\\substack{D\\subseteq\\{1,\\ldots,k\\}\\\\ |D|\\in\\{r-1,r\\}}} a(D)B_D .\n$$\n\nThe case $r=2$ gives the requested bivector component.",
+          "title": "Higher grade projections of same-order rotor loops",
+          "value": "This gives explicit coefficients in the angles and ordered products of the input bivectors for each positive even-grade component of the same-order loop, including its bivector component."
+        },
+        "zh": {
+          "statement": "令\n$$\nc_i=\\cos(\\theta_i/2),\\qquad s_i=\\sin(\\theta_i/2),\\qquad U_i=c_i+s_i B_i .\n$$\n\n记 $\\widetilde U_i$ 为 Clifford 反序。同序转子环的两个乘积均按指标递增的顺序相乘。\n$$\n\\Theta_k=(U_1\\cdots U_k)(\\widetilde U_1\\cdots\\widetilde U_k).\n$$\n\n求任意 $k$ 时 $\\Theta_k$ 的二阶分量，并给出其更高偶数阶分量的闭式。记 $\\langle x\\rangle_r$ 为 Clifford 代数中 $x$ 的齐次 $r$ 阶分量。待验证的有限公式如下。对 $D=\\{i_1<\\cdots<i_m\\}\\subseteq\\{1,\\ldots,k\\}$，令 $B_D=B_{i_1}\\cdots B_{i_m}$，并令 $B_\\varnothing=1$。定义\n$$\nM_i(D)=\n\\begin{cases}\nc_i s_i\\begin{pmatrix}1&-1\\\\-1&-1\\end{pmatrix}, & i\\in D,\\\\[4pt]\n\\begin{pmatrix}c_i^2&s_i^2\\\\-s_i^2&c_i^2\\end{pmatrix}, & i\\notin D,\n\\end{cases}\n\\qquad\na(D)=\n\\begin{pmatrix}1&0\\end{pmatrix}\nM_1(D)\\cdots M_k(D)\n\\begin{pmatrix}1\\\\1\\end{pmatrix}.\n$$\n\n证明对每个偶整数 $r\\ge 2$，其 $r$ 阶分量为\n$$\n\\langle\\Theta_k\\rangle_r =\n\\sum_{\\substack{D\\subseteq\\{1,\\ldots,k\\}\\\\ |D|\\in\\{r-1,r\\}}} a(D)B_D .\n$$\n\n取 $r=2$ 即得所求的双向量分量。",
+          "title": "同序转子环的高阶投影",
+          "value": "该公式通过由角度决定的显式系数与输入双向量的有序乘积，给出同序转子环的各个正偶数阶分量，包括二阶分量。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nik Jenzer"
+        ],
+        "locator": "Section Eight, subsection Four, Open Front Two, pages thirty-one and thirty-two.",
+        "path": "README.md",
+        "prior_credit": "Nik Jenzer posed the general bivector-projection question and identified higher even grades as an open direction. The paper gives the full two-factor calculation. The matrix coefficient formula is the present formulation of the target.",
+        "revision": "ff64ac07edda3e11601f7076273d75af2c42d569",
+        "sha256": "96d69d6a102a10a249357359a6513c5ddfae092b0fe31979bd817413ea4f50dd"
+      },
+      "state": "preparing",
+      "target_digest": "a8bd3037322d44e8c391e323de5583c60358b0a46873a4e5a33595c76863566b"
+    }
+  }
 }
