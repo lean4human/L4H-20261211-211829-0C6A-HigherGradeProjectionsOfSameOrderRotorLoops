@@ -24,6 +24,30 @@
           "value": "该公式通过由角度决定的显式系数与输入双向量的有序乘积，给出同序转子环的各个正偶数阶分量，包括二阶分量。"
         }
       },
+      "review": {
+        "boundary_cases": "A one-factor loop is the identity. Angles with zero sine or cosine are permitted. The subset product sends the empty subset to the unit, and grades above the dimension are encoded as zero projections.",
+        "correspondence": {
+          "conclusion": "The finite sum agrees with the homogeneous projection in each positive even grade. It gives the general bivector component at grade two.",
+          "correspondence": "Ascending lists encode both rotor products and the subset products. The finite sum uses the two prescribed support sizes, and exterior basis coordinates encode the projection in the indicated grade and zero elsewhere.",
+          "definitions": "The source defines reversion and the ascending return word on pages five and eight, and ordered subset products on page nine. The frozen manuscript defines the two real step matrices and their ordered coefficient product.",
+          "hypotheses": "The formulation quantifies positive family length, a finite-dimensional real quadratic space with nondegenerate form of arbitrary signature, homogeneous anticommuting unit bivectors of type minus one, and arbitrary angles.",
+          "reviewer": "site-review-QC3aHI9aErjd11LOjXwYv0jOeyItj-8g2upzrxQMUtM",
+          "scope": "The target covers Jenzer’s positive even-grade direction for a single same-order loop. The two-factor computation is a source example. The nearby numerical observations and longer-word questions have their own scope.",
+          "source_statement": "Open Front Two in the fourth section of chapter eight of Jenzer’s first arXiv version asks for the bivector part for arbitrary family length and points to closed forms for higher even grades."
+        },
+        "dependencies": "The mathematical reading uses the fixed first version of Jenzer’s paper and the frozen manuscript. Target definitions use Mathlib’s Clifford algebra, exterior equivalence, real matrices and ordered finite products.",
+        "domains": "The scalar field and all angles are real. The family and basis are finite. The quadratic form can have any nondegenerate signature and input bivectors lie in homogeneous degree two.",
+        "evidence": {
+          "audit_sha256": "5fb271655bad28f4a4c87299c06379a3c97a91920ad5f06010e773cc26b36759",
+          "owner_pull_request": 1,
+          "proposal_sha256": "feb0893dbff25284a1617318c9329914a17672881cc97793d1c39346798acc67"
+        },
+        "nonvacuity": "Jenzer’s explicit star families exist for every positive length. The source also supplies a three-factor triangle family, and finite-dimensional real spaces admit the displayed finite basis indexing.",
+        "preparer": "site-publication-ff64ac07edda3e11601f7076273d75af2c42d569",
+        "reviewer": "site-review-QC3aHI9aErjd11LOjXwYv0jOeyItj-8g2upzrxQMUtM",
+        "source_sha256": "96d69d6a102a10a249357359a6513c5ddfae092b0fe31979bd817413ea4f50dd",
+        "target_digest": "a8bd3037322d44e8c391e323de5583c60358b0a46873a4e5a33595c76863566b"
+      },
       "source": {
         "authors": [
           "Nik Jenzer"
@@ -34,7 +58,7 @@
         "revision": "ff64ac07edda3e11601f7076273d75af2c42d569",
         "sha256": "96d69d6a102a10a249357359a6513c5ddfae092b0fe31979bd817413ea4f50dd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a8bd3037322d44e8c391e323de5583c60358b0a46873a4e5a33595c76863566b"
     }
   }
